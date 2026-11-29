@@ -684,6 +684,79 @@
   section[id]:nth-of-type(even)::after{ right:auto; left:-140px; animation-name:glowFloatL; }
   @keyframes glowFloatL{ from{ transform:translate(0,0) scale(1); } to{ transform:translate(160px,200px) scale(1.25); } }
   @media (prefers-reduced-motion:reduce){ section[id]::after{ animation:none; } }
+
+  /* ================= EXPERIENCE: timeline selector + bento photos ================= */
+  .xp{ display:grid; grid-template-columns:300px minmax(0,1fr); gap:36px; margin-top:36px; align-items:start; }
+  .xp .job-list{ margin-top:0; }
+
+  .xp-nav{ position:sticky; top:104px; display:flex; flex-direction:column; }
+  .xp-nav::before{ content:""; position:absolute; left:19px; top:26px; bottom:26px; width:1px; background:linear-gradient(var(--safety), var(--line) 45%, var(--line)); }
+  .xp-tab{ position:relative; display:grid; grid-template-columns:20px 1fr; gap:14px; text-align:left; background:none; border:0; border-radius:12px; color:var(--ink-soft); padding:16px 14px 16px 10px; cursor:pointer; font:inherit; opacity:.62; transition:opacity .2s, background .2s; }
+  .xp-tab:hover{ opacity:1; }
+  .xp-tab[aria-selected="true"]{ opacity:1; background:linear-gradient(90deg, rgba(200,169,107,.13), transparent 95%); }
+  .xp-dot{ position:relative; z-index:1; width:11px; height:11px; margin:7px 0 0 4px; border-radius:50%; border:2px solid var(--line); background:var(--paper); transition:background .2s, border-color .2s, box-shadow .2s; }
+  .xp-tab[aria-selected="true"] .xp-dot{ background:var(--safety); border-color:var(--safety); box-shadow:0 0 0 6px rgba(200,169,107,.16); }
+  .xp-txt small{ display:block; font:600 .7rem 'IBM Plex Mono',monospace; color:var(--safety); letter-spacing:.02em; }
+  .xp-txt b{ display:block; margin-top:5px; font-family:'Big Shoulders Display',sans-serif; font-weight:600; font-size:1.2rem; line-height:1.12; color:#F3EEE2; }
+  .xp-txt em{ display:block; margin-top:4px; font-style:normal; font-size:.82rem; line-height:1.4; }
+
+  .xp .job-card.reveal{ opacity:1; transform:none; transition:none; }
+  .xp .job-card:hover{ transform:none; box-shadow:none; }
+  .xp .job-card{ position:relative; overflow:hidden; border-radius:18px; background:linear-gradient(160deg,#1A1D22,var(--surface) 55%); }
+  .xp .job-card.xp-in{ animation:xpIn .55s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes xpIn{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce){ .xp .job-card.xp-in{ animation:none; } }
+  .xp .job-card::before{ content:attr(data-num); position:absolute; right:22px; top:-14px; font-family:'Big Shoulders Display',sans-serif; font-weight:800; font-size:9rem; line-height:1; color:transparent; -webkit-text-stroke:1px rgba(200,169,107,.25); pointer-events:none; }
+
+  .xp .job-ticket{ position:relative; z-index:1; flex-direction:column; align-items:flex-start; gap:16px; border-bottom:0; padding:32px 32px 22px; }
+  .xp .job-ticket h3{ font-size:clamp(1.8rem,3.2vw,2.5rem); line-height:1.05; max-width:16ch; }
+  .xp .job-ticket .company{ margin-top:6px; }
+  .xp .job-ticket .period{ display:flex; align-items:center; gap:12px; border-left:0; padding-left:0; text-align:left; font:600 .85rem 'IBM Plex Mono',monospace; color:var(--ink-soft); }
+  .xp .job-ticket .period .p-dur{ margin-top:0; }
+  .xp .job-banner{ margin:0 32px 8px; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .xp .job-body{ padding:8px 32px 32px; }
+
+  /* bento photo grid */
+  .xp .log-grid{ display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:clamp(130px,15vw,180px); gap:10px; overflow:visible; scroll-snap-type:none; padding:0; border:0; background:none; margin:0 0 32px; }
+  .xp .log-item{ position:relative; display:block; flex:none; min-width:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#1B1F25; scroll-snap-align:none; }
+  .xp .log-item img{ width:100%; height:100%; aspect-ratio:auto; object-fit:cover; filter:saturate(.9); transition:transform .6s cubic-bezier(.2,.7,.2,1), filter .4s; }
+  .xp .log-item:hover img{ transform:scale(1.06); filter:none; }
+  .xp .log-cap{ position:absolute; left:0; right:0; bottom:0; padding:36px 14px 12px; display:flex; gap:10px; align-items:baseline; font-size:.7rem; line-height:1.4; color:#E6E0D0; background:linear-gradient(transparent, rgba(8,9,11,.92)); pointer-events:none; }
+  .xp .log-cap .no{ color:var(--safety); }
+  .xp .log-grid > .log-item:first-child{ grid-column:span 2; grid-row:span 2; }
+  .xp .log-grid > .log-item:first-child .log-cap{ font-size:.82rem; padding:48px 18px 16px; }
+  .xp .log-grid.g5 > .log-item:last-child{ grid-column:span 2; }
+
+  /* responsibilities: numbered cards */
+  .duties-head{ display:flex; justify-content:space-between; align-items:center; margin:0 0 14px; font:600 .72rem 'IBM Plex Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--safety); }
+  .duties-head span:last-child{ color:var(--ink-soft); }
+  .duties{ counter-reset:d; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .xp .duties > p{ counter-increment:d; position:relative; margin:0; max-width:none; padding:16px 16px 16px 54px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.02); font-size:.9rem; line-height:1.55; transition:border-color .2s, background .2s, transform .2s; }
+  .xp .duties > p::before{ content:counter(d, decimal-leading-zero); position:absolute; left:16px; top:16px; font:600 .78rem 'IBM Plex Mono',monospace; color:var(--safety); }
+  .xp .duties > p:hover{ border-color:var(--safety-deep); background:rgba(200,169,107,.05); transform:translateY(-2px); }
+  .duties.collapsed > p:nth-of-type(n+7){ display:none; }
+  .xp .more{ margin:16px 0 22px; }
+  .xp .chip-row{ margin-top:22px; }
+
+  @media (max-width:900px){
+    .xp{ grid-template-columns:1fr; gap:20px; }
+    .xp-nav{ position:static; flex-direction:row; gap:10px; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x mandatory; }
+    .xp-nav::before{ display:none; }
+    .xp-tab{ flex:0 0 min(250px,76%); grid-template-columns:1fr; padding:14px 16px; border:1px solid var(--line); scroll-snap-align:start; }
+    .xp-tab[aria-selected="true"]{ border-color:var(--safety); }
+    .xp-dot{ display:none; }
+  }
+  @media (max-width:720px){
+    .xp .job-ticket{ padding:26px 20px 18px; }
+    .xp .job-body{ padding:6px 20px 24px; }
+    .xp .job-banner{ margin:0 20px 8px; }
+    .xp .job-card::before{ font-size:6rem; right:14px; }
+    .xp .log-grid{ grid-template-columns:repeat(2,1fr); grid-auto-rows:150px; }
+    .xp .log-grid > .log-item:first-child{ grid-column:span 2; grid-row:span 1; }
+    .xp .log-grid.g5 > .log-item:last-child{ grid-column:auto; }
+    .xp .log-grid.g6 > .log-item:last-child{ grid-column:span 2; }
+    .duties{ grid-template-columns:1fr; }
+  }
 </style>
 </head>
 <body>
@@ -764,7 +837,7 @@
     <div class="edu-list">
       <div class="edu-row">
         <div class="edu-icon"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjVsb6tSjgJncrsCg-nCviXiFhUQBP0YEAgAz7HjduD3Dpt7BerHt9Uj2vFiaEG5TUT6ujAW3U2B4ZD5aqS7iyV_N8j9HyBUo-KBIdbWRtIY0e_seqgJpn1lukSjtX1qBU5fFjqCnAZbb25vEmA5KlA2k2jPc7qLoPtpVyAhno9OoHfxoj4zvCFJ2RVdDtn/s205/log-unsika.png" alt="Universitas Singaperbangsa Karawang logo"></div>
-        <div class="edu-name"><h3>Industrial Engineering</h3><span>Universitas Singaperbangsa Karawang</span></div>
+        <div class="edu-name"><h3>INDUSTRIAL ENGINEERING</h3><span>Universitas Singaperbangsa Karawang</span></div>
         <div class="edu-when">Sept 2022 — July 2026</div>
         <div class="edu-gpa"><small>GPA</small>3.50/4.00</div>
       </div>
@@ -899,6 +972,35 @@
       <article class="job-card">
         <div class="job-ticket">
           <div>
+            <h3>TPM Facilitator</h3>
+            <div class="company">NIRO CERAMIC GROUP - MAGANGHUB Kemnaker</div>
+          </div>
+          <div class="period"><span class="p-date">Nov 2026 — Present</span><span class="p-dur">Ongoing</span></div>
+        </div>
+        <div class="job-body">
+          <div class="log-grid g6">
+            <div class="log-item"><img src="Niro 1.jpeg" alt="Internship at PT Niro, photo 1"><div class="log-cap"><span class="no">01</span><span>Internship kickoff and orientation at PT Niro.</span></div></div>
+            <div class="log-item"><img src="Niro 2.jpeg" alt="Internship at PT Niro, photo 2"><div class="log-cap"><span class="no">02</span><span>Safety induction before entering the plant.</span></div></div>
+            <div class="log-item"><img src="Niro 3.jpeg" alt="Internship at PT Niro, photo 3"><div class="log-cap"><span class="no">03</span><span>Field monitoring of TPM activities.</span></div></div>
+            <div class="log-item"><img src="Niro 4.jpeg" alt="Internship at PT Niro, photo 4"><div class="log-cap"><span class="no">04</span><span>TPM committee coordination.</span></div></div>
+            <div class="log-item"><img src="Niro 5.jpeg" alt="Internship at PT Niro, photo 5"><div class="log-cap"><span class="no">05</span><span>Factory Site Walk Plus Program.</span></div></div>
+            <div class="log-item"><img src="Niro 6.jpeg" alt="Internship at PT Niro, photo 6"><div class="log-cap"><span class="no">06</span><span>With the team at PT Niro.</span></div></div>
+          </div>
+          <p>Facilitated the <strong>TPM Committee</strong> by collecting monthly CIL schedules from each department (Preparation, Press, Glazing, Kiln, SNP) before the 2nd of every month.</p>
+          <p>Followed up daily on <strong>before–after photos</strong> in the TPM group and recorded progress in Excel.</p>
+          <p>Tracked completion of <strong>TPM checklists</strong> per area against agreed deadlines.</p>
+          <p>Carried out monthly <strong>field audits</strong> of TPM activities, coordinating with the machine team and the Head of Department.</p>
+          <p>Compiled monthly <strong>machine downtime statistics</strong> per area, with a consistent set of items every month, and shared them to the TPM group.</p>
+          <p>Completed the <strong>HSE orientation</strong>: company profile, organization structure, product knowledge, safety induction, and plant tour.</p>
+          <div class="chip-row">
+            <span class="chip">TPM</span><span class="chip">Environment, Health &amp; Safety (EHS)</span><span class="chip">Microsoft Excel</span><span class="chip">Data Reporting</span><span class="chip">Cross-department Coordination</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="job-card">
+        <div class="job-ticket">
+          <div>
             <h3>Health, Safety and Environment Intern</h3>
             <div class="company">PT Wijaya Karya (Persero) Tbk — RSPON Project</div>
           </div>
@@ -906,7 +1008,7 @@
         </div>
         <figure class="job-banner"><img src="linkedin_banner_mosaik_putih.png" alt="HSE internship at the RSPON project: inspections, safety inductions, and site team photos" loading="lazy"></figure>
         <div class="job-body">
-          <div class="log-grid">
+          <div class="log-grid g5">
             <div class="log-item"><img src="Internship Team.jpeg" alt="HSE inspection team"><div class="log-cap"><span class="no">01</span><span>Routine inspections of work-at-height activities to ensure HSE compliance.</span></div></div>
             <div class="log-item"><img src="Inspeksi Kelistrikan.jpeg" alt="Electrical inspection with the HSE team"><div class="log-cap"><span class="no">02</span><span>Electrical inspections with the HSE Supervisor to identify hazards.</span></div></div>
             <div class="log-item"><img src="Safety Induction.jpeg" alt="Safety Induction"><div class="log-cap"><span class="no">03</span><span>Delivered safety inductions for new workers on site rules and hazards.</span></div></div>
@@ -955,7 +1057,7 @@
           <div class="period"><span class="p-date">Jul 2022 — Jun 2024</span><span class="p-dur">2 yrs</span></div>
         </div>
         <div class="job-body">
-          <div class="log-grid">
+          <div class="log-grid g3">
             <div class="log-item"><img src="CK1.jpg" alt="Handling customer orders at Cibubur Kardus"><div class="log-cap"><span class="no">01</span><span>Handling customer orders.</span></div></div>
             <div class="log-item"><img src="CK2.jpg" alt="Preparing cardboard products for orders"><div class="log-cap"><span class="no">02</span><span>Managing stock flow.</span></div></div>
             <div class="log-item"><img src="CK3.jpg" alt="Managing incoming and outgoing goods"><div class="log-cap"><span class="no">03</span><span>Packing and preparing orders.</span></div></div>
@@ -1301,26 +1403,68 @@
     [['all','All tools'],['office','Office & collaboration'],['design','Design & simulation'],['data','Data & code']],
     k => toolCards.forEach(c => c.hidden = k !== 'all' && c.dataset.cat !== k), 'Filter tools'));
 
-  /* ---------- experience tabs + collapsible lists ---------- */
-  const jobs = [...document.querySelectorAll('.job-card')];
-  jobs.forEach((j, i) => j.hidden = i !== 0);
-  document.querySelector('.job-list').before(makeTabs(
-    [[0,'HSE Intern · WIKA'],[1,'Customer Service · Cibubur Kardus']],
-    k => jobs.forEach((j, i) => j.hidden = i !== +k), 'Choose experience'));
-  document.querySelectorAll('.job-body').forEach(body => {
-    const ps = body.querySelectorAll(':scope > p');
-    if (ps.length <= 4) return;
-    body.classList.add('collapsed');
-    const btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'more';
-    const label = `Show all ${ps.length} responsibilities`;
-    btn.textContent = label;
-    btn.addEventListener('click', () => {
-      const closed = body.classList.toggle('collapsed');
-      btn.textContent = closed ? label : 'Show less';
-    });
-    ps[ps.length - 1].after(btn);
+  /* ---------- experience: timeline selector + numbered responsibilities ---------- */
+  const xpList = document.querySelector('.job-list');
+  const jobs = [...xpList.querySelectorAll('.job-card')];
+  const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+  const xp = mk('div', 'xp');
+  const xpNav = mk('div', 'xp-nav');
+  xpNav.setAttribute('role', 'tablist'); xpNav.setAttribute('aria-label', 'Choose experience');
+  xpList.before(xp); xp.append(xpNav, xpList);
+
+  const showJob = (k) => {
+    jobs.forEach((j, i) => { j.hidden = i !== k; j.classList.remove('xp-in'); });
+    xpTabs.forEach((t, i) => t.setAttribute('aria-selected', i === k));
+    void jobs[k].offsetWidth;
+    jobs[k].classList.add('xp-in');
+  };
+  const xpTabs = jobs.map((job, i) => {
+    const num = String(i + 1).padStart(2, '0');
+    job.dataset.num = num;
+    const b = mk('button', 'xp-tab'); b.type = 'button'; b.setAttribute('role', 'tab');
+    const txt = mk('span', 'xp-txt');
+    txt.append(
+      mk('small', '', num + ' · ' + job.querySelector('.p-date').textContent.trim()),
+      mk('b', '', job.querySelector('h3').textContent.trim()),
+      mk('em', '', job.querySelector('.company').textContent.trim())
+    );
+    b.append(mk('span', 'xp-dot'), txt);
+    b.addEventListener('click', () => showJob(i));
+    xpNav.appendChild(b);
+    return b;
   });
+  xpNav.addEventListener('keydown', e => {
+    const cur = xpTabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+    const step = { ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const n = (cur + step + jobs.length) % jobs.length;
+    showJob(n); xpTabs[n].focus();
+  });
+
+  jobs.forEach(job => {
+    const body = job.querySelector('.job-body');
+    const ps = [...body.querySelectorAll(':scope > p')];
+    if (!ps.length) return;
+    const list = mk('div', 'duties');
+    const head = mk('div', 'duties-head');
+    head.append(mk('span', '', 'Key responsibilities'), mk('span', '', ps.length + ' items'));
+    ps[0].before(head, list);
+    ps.forEach(p => list.appendChild(p));
+    if (ps.length > 6) {
+      list.classList.add('collapsed');
+      const btn = mk('button', 'more');
+      btn.type = 'button';
+      const label = 'Show all ' + ps.length + ' responsibilities';
+      btn.textContent = label;
+      btn.addEventListener('click', () => {
+        const closed = list.classList.toggle('collapsed');
+        btn.textContent = closed ? label : 'Show less';
+      });
+      list.after(btn);
+    }
+  });
+  showJob(0);
 
   /* ---------- certificate filter ---------- */
   const cw = document.querySelector('#certificate .wrap');
